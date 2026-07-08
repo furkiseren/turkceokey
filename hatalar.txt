@@ -1,0 +1,60 @@
+- 12 13 ten sonra normal okeyde 1 per sayılır 101 de sayılmaz
+
+- sürükleme ile taş yana taş atılmıyo
+
+- sürükleme ile atılandan çekilmiyo
+
+- bize atanın geçmişine bakamıyoruz
+
+- ai log kapanıp açılabilir olsun ve en altta olsun. 
+
+- eller kötü geliyor bu yüzden oyun zar zor bitiyor.
+
+- okey ortada gözüktüğü için insanlar oyunda sadece tek okey döndüğünü sanıyor ortadaki okeyi kaldırıp göstergenin altında text ile belirtmek daha mantıklı
+
+- otomatik per dizme özelliği gelmeli, ya oyun başlar başlamaz dizilcek ya da diz butonu olacak
+
+- ortadan taş çekildiğinde attığı taş belli olmadan atılan kişiye animasyon olarak sürüklenecek bu sayede diğer oyuncular ortadan çektimi diye anlayabilecez
+
+- lobi ayarlarında tur süresi olacak, sınırsız, 20sn 40sn gibi
+
+- lobi/oyun içi chat eklenecek
+
+- normal okeyde biri bitmeyi başarırsa bitmek için elden çıkacak taş atan kişinin tarafından ortaya gidip büyüyecek, animasyon bitince oyun bitti popupu gelecek
+
+- en altta log info örn: Taş atıldı boxu belli bir süreden sonra kaybolsun
+
+- taş sürükleme, taş atma, taş çekme ses çıkarsın.
+
+- sıra bize gelince kısa bir çan sesi çalsın
+
+- normal okeyde bitmeyi dene tuşunun yanında, son taşı ortaya atıp bitme özelliği de olsun
+
+- oyun içinde oyundan çık tuşu yanlışlıkla basılmaması için onay popup gelsin
+
+- ıstaka ve taşların scale'ı en az %30 artsın zar zor gürnüyor
+
+- ıstakada taşlarda yatay boşluk olmasın zaten per dizmezsek ayrı koyuyoruz
+
+- drag iyi çalışıyor mobilde fln da çalışıyor fakat artık dokunarak seçim yapamıyoruz, bunu seçilebilir bir ayar yapabiliriz 
+
+-oyun, lobi ve her yerde ulaşılabilir bir ayar menüsü yapabiliriz
+
+-profil sekmesi olsun ve profil özelleştirme, görünen ad ve şifre değiştirme özelliği olsun. ayrıca pfp ekleme de olsun sonra implement ederiz
+
+- maç geçmişi olsun okey modu, kazandı mı kaybetti mi kaç dk sürdü ve bitiş destesi neydi gibi tıklanınca büyüyüp gösteren bir menü yapılabilir büyütülmedende sadece kazanma durumu oyun modu ve oynama süresi yazar.
+
+-maçlardan puan kazanılsın mesela kaybeden 2 kazanan 10 alsın, ileride mağaza eklenir.
+
+- ıstaka analizinde toplam puan yazmalı
+
+- ıstaka analizinde ortalama puan yazmalı 3lü per ise ortası alınmalı 4lü ise ortaya alınabilecek en büyük sayı alınıp 3lünün dışında kalan sayı 3'e bölünmeli. mesela 9 ise 3 olacak 10 ise bölünebilecek en yakın düşük sayı bölünecek mesela 9, eğer 3 veya 3ün altında ise 1 sayılacak, 5 veya daha fazlalı per ise tüm yan taşlar toplanıp 3'e bölünecek. 101 modunda eğer ortalama puan 34 e ulaşırsa 101 açabilir
+
+- eğer ortada çekilebilecek taş kalmazsa 101 modunda oyun sona erecek, normal okeyde ise 4 oyuncununda atılan taş geçmişinde çekilmeyen ve en son atılmayan taşlar karılıp ortaya geri konulacak bir daha taş bitince oyun sonra erecek
+
+- sahte okeyi mor j taş yapmak yerine beyaz taşın üstüne sarı yıldız olsun
+
+- okey taşları gerçeğine benzemesi için sayılar taşların azıcık üstüne doğru kaydırılacak ve renk yazmak yerine rengi içeren bir yuvarlak olacak
+
+
+

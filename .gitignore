@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build output
+dist/
+client/dist/
+server/dist/
+
+# Local runtime data
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+server/*.sqlite*
+server/users.sqlite
+server/data/*.json
+server/uploads/
+__pycache__/
+*.pyc
+
+# Local secrets and machine config
+.env
+.env.*
+*.local
+launcher_config.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

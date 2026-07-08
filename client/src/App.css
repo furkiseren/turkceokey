@@ -1,0 +1,2315 @@
+/* PATCH_ID: CLEAN_CLIENT_REWRITE_V1 */
+/* client/src/App.css */
+
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f3f7f4;
+  background: #07110d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(250, 204, 21, 0.11), transparent 28%),
+    radial-gradient(circle at 82% 18%, rgba(47, 155, 99, 0.22), transparent 34%),
+    radial-gradient(circle at 50% 15%, rgba(44, 143, 82, 0.18), transparent 36%),
+    #07110d;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 14px;
+  background: #2f9b63;
+  color: white;
+  font-weight: 900;
+  padding: 11px 15px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: #22362d;
+}
+
+input,
+select {
+  background: #0c1712;
+  color: #f3f7f4;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 12px 13px;
+  min-height: 44px;
+}
+
+input::placeholder {
+  color: rgba(243,247,244,0.42);
+}
+
+.app {
+  min-height: 100vh;
+  padding: 18px;
+}
+
+.auth-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.auth-card {
+  width: min(420px, calc(100vw - 32px));
+  background: #13221b;
+  border: 1px solid #294a39;
+  border-radius: 26px;
+  padding: 28px;
+  box-shadow: 0 24px 90px rgba(0,0,0,0.4);
+  display: grid;
+  gap: 12px;
+}
+
+.auth-card h1 {
+  margin: 0;
+  font-size: 34px;
+}
+
+.auth-card p {
+  color: #a8b8ae;
+  margin: 0 0 8px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tabs button {
+  flex: 1;
+  background: #20362b;
+}
+
+.tabs button.active {
+  background: #2f9b63;
+}
+
+.topbar {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 20;
+}
+
+.profile-shell {
+  height: 70px;
+  min-width: 310px;
+  background: #14241c;
+  border: 1px solid #2b4d3b;
+  border-radius: 20px;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+}
+
+.profile-main {
+  flex: 1;
+  background: transparent;
+  border-radius: 0;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+}
+
+.profile-divider {
+  width: 1px;
+  height: 42px;
+  align-self: center;
+  background: rgba(255,255,255,0.16);
+}
+
+.profile-gear {
+  width: 58px;
+  background: transparent;
+  border-radius: 0;
+  font-size: 22px;
+  color: #d5e0d9;
+}
+
+.profile-gear:hover {
+  color: #ffd84a;
+  background: rgba(255,255,255,0.06);
+}
+
+.profile-text {
+  display: grid;
+  min-width: 0;
+}
+
+.profile-text strong {
+  font-size: 21px;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-text small {
+  color: rgba(213,224,217,0.6);
+  font-weight: 800;
+}
+
+.profile-page {
+  align-items: start;
+}
+
+.public-profile-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+}
+
+.public-profile-hero h1 {
+  margin: 0;
+  font-size: 34px;
+}
+
+.public-profile-hero p {
+  margin: 4px 0 0;
+  color: rgba(213,224,217,0.72);
+}
+
+.profile-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.profile-stats span {
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.05);
+  color: #d5e0d9;
+  font-weight: 800;
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.friend-list {
+  display: grid;
+  gap: 8px;
+}
+
+.friend-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.05);
+}
+
+.friend-row.muted {
+  opacity: 0.75;
+}
+
+.friend-user {
+  min-width: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.friend-user span {
+  display: grid;
+  min-width: 0;
+}
+
+.friend-user small {
+  color: rgba(213,224,217,0.65);
+}
+
+.status-chip {
+  margin-left: auto;
+  background: #20382d;
+  border: 1px solid #335847;
+  padding: 10px 14px;
+  border-radius: 999px;
+}
+
+.status-popover {
+  position: absolute;
+  right: 0;
+  top: 78px;
+  width: 270px;
+  background: #14241c;
+  border: 1px solid #335847;
+  border-radius: 18px;
+  padding: 18px;
+  display: grid;
+  gap: 8px;
+  box-shadow: 0 20px 70px rgba(0,0,0,0.42);
+}
+
+.status-close {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+}
+
+.page,
+.game-page {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: #13241b;
+  border: 1px solid #294a39;
+  border-radius: 22px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.panel h2 {
+  margin: 0 0 14px;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.form-row input,
+.form-row select {
+  flex: 1 1 220px;
+}
+
+.hint {
+  color: #a8b8ae;
+}
+
+.room-list {
+  display: grid;
+  gap: 12px;
+}
+
+.room-card {
+  background: linear-gradient(145deg, rgba(19,34,27,0.96), rgba(12,23,18,0.98));
+  border: 1px solid #274936;
+  border-radius: 18px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.2);
+}
+
+.room-card:hover {
+  border-color: rgba(250,204,21,0.35);
+  transform: translateY(-1px);
+}
+
+.room-title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.room-title strong {
+  font-size: 22px;
+}
+
+.room-players,
+.player-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.room-player,
+.lobby-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 999px;
+  padding: 6px 10px 6px 6px;
+}
+
+.room-player {
+  color: inherit;
+  font-weight: 800;
+  text-align: left;
+}
+
+.room-player:disabled {
+  opacity: 1;
+}
+
+.lobby-player {
+  border-radius: 18px;
+  padding: 12px;
+  min-width: 220px;
+}
+
+.player-profile-link {
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+
+.player-profile-link:disabled {
+  opacity: 1;
+}
+
+.player-profile-link div {
+  display: grid;
+  min-width: 0;
+}
+
+.lobby-player-actions {
+  display: inline-flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.lobby-player-actions button {
+  padding: 7px 9px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.lobby-player.me {
+  border: 1px solid #facc15;
+}
+
+.join-ai-actions,
+.join-request-list {
+  display: grid;
+  gap: 8px;
+}
+
+.join-ai-actions {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.join-request-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(250,204,21,0.08);
+  border: 1px solid rgba(250,204,21,0.18);
+}
+
+.player-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #20362b;
+  border: 2px solid rgba(255,255,255,0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+.player-avatar.small {
+  width: 34px;
+  height: 34px;
+}
+
+.player-avatar.large {
+  width: 52px;
+  height: 52px;
+}
+
+.player-avatar.huge {
+  width: 76px;
+  height: 76px;
+}
+
+.player-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player-avatar span {
+  font-weight: 900;
+}
+
+.table {
+  width: min(100%, 1220px);
+  min-width: 1040px;
+  height: 760px;
+  margin: 0 auto 18px;
+  border-radius: 30px;
+  border: 3px solid #2e7650;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(67,158,92,0.26), transparent 35%),
+    linear-gradient(180deg, #12472c, #0c2d20);
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 70px rgba(0,0,0,0.28),
+    0 20px 60px rgba(0,0,0,0.38);
+}
+
+.opponent {
+  position: absolute;
+  z-index: 3;
+  background: rgba(5, 18, 12, 0.62);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 96px;
+}
+
+.opponent.turn,
+.me-panel.turn {
+  box-shadow: 0 0 0 2px #facc15, 0 0 22px rgba(250,204,21,0.28);
+}
+
+.opponent.top {
+  top: 20px;
+  left: 50%;
+  width: 310px;
+  transform: translateX(-50%);
+}
+
+.opponent.left {
+  left: 28px;
+  top: 184px;
+  width: 240px;
+}
+
+.opponent.right {
+  right: 28px;
+  top: 184px;
+  width: 240px;
+}
+
+.opponent strong,
+.me-header strong {
+  font-size: 20px;
+}
+
+.opponent small,
+.me-header span {
+  color: #d3e3da;
+}
+
+.center-zone {
+  position: absolute;
+  top: 170px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  z-index: 2;
+}
+
+.indicator-card,
+.pile-card,
+.finish-drop-zone {
+  min-width: 112px;
+  min-height: 150px;
+  background: rgba(5, 25, 15, 0.58);
+  border-radius: 18px;
+  color: white;
+  padding: 14px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.indicator-card h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.indicator-card strong {
+  color: #facc15;
+  font-size: 14px;
+}
+
+.pile-card {
+  cursor: pointer;
+}
+
+.finish-drop-zone {
+  border: 1px dashed rgba(250,204,21,0.45);
+  background: linear-gradient(160deg, rgba(250,204,21,0.12), rgba(47,155,99,0.12));
+  opacity: 0.68;
+}
+
+.finish-drop-zone.active {
+  opacity: 1;
+  box-shadow: 0 0 0 2px rgba(250,204,21,0.18), 0 0 24px rgba(250,204,21,0.18);
+}
+
+.finish-drop-zone.ready {
+  border-style: solid;
+  background: linear-gradient(160deg, rgba(250,204,21,0.2), rgba(47,155,99,0.18));
+}
+
+.finish-drop-zone strong {
+  font-size: 24px;
+  color: #facc15;
+}
+
+.finish-drop-zone small {
+  color: rgba(243,247,244,0.78);
+}
+
+.pile-card span {
+  width: 66px;
+  height: 86px;
+  background: #efe0b5;
+  color: #1b1207;
+  border: 4px solid #d3bf85;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.opened-melds-board {
+  position: absolute;
+  left: 50%;
+  top: 286px;
+  width: min(820px, calc(100% - 260px));
+  max-height: 220px;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 14px;
+  color: #f5f0df;
+  color-scheme: dark;
+  background: #102016;
+  border: 1px solid #6e5b2b;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+.opened-melds-board *,
+.opened-melds-toggle {
+  color-scheme: dark;
+}
+
+.opened-melds-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #f8e7a6;
+}
+
+.opened-melds-header button,
+.opened-melds-toggle {
+  border: 1px solid #8a7336;
+  background: #2a2112;
+  color: #f8e7a6;
+}
+
+.opened-melds-toggle.closed {
+  position: absolute;
+  left: 50%;
+  top: 286px;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.join-request-board {
+  position: absolute;
+  left: 50%;
+  top: 252px;
+  width: min(560px, calc(100% - 420px));
+  transform: translateX(-50%);
+  z-index: 5;
+  display: grid;
+  gap: 8px;
+}
+
+.opened-player-melds {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  background: #17291d;
+  border: 1px solid #35472f;
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.opened-player-melds > strong {
+  font-size: 12px;
+  color: #f8e7a6;
+}
+
+.opened-meld-list {
+  display: grid;
+  gap: 7px;
+}
+
+.opened-meld {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: minmax(38px, auto) minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 58px;
+  background: #213323;
+  border: 1px dashed #51683c;
+  border-radius: 10px;
+  padding: 6px;
+}
+
+.opened-meld.drop-ready {
+  border-color: #f8d26d;
+  background: #3a3320;
+}
+
+.opened-meld > span {
+  font-size: 11px;
+  color: #d9cfaa;
+}
+
+.opened-meld-add {
+  padding: 6px 8px;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+.opened-meld-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.opened-meld-tiles .mini-tile {
+  width: 32px !important;
+  height: 45px !important;
+  min-width: 32px !important;
+  min-height: 45px !important;
+  max-width: 32px !important;
+  max-height: 45px !important;
+}
+
+.opened-meld-tiles .mini-tile span {
+  font-size: 18px !important;
+  margin-top: 5px !important;
+}
+
+.opened-meld-tiles .mini-tile.fake-joker span {
+  font-size: 26px !important;
+}
+
+.discard-zone {
+  position: absolute;
+  z-index: 4;
+  width: 92px;
+  min-height: 122px;
+  border: 1px dashed rgba(255,255,255,0.38);
+  border-radius: 14px;
+  background: rgba(4, 18, 12, 0.52);
+  padding: 7px;
+  display: grid;
+  place-items: center;
+  gap: 5px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.discard-zone strong {
+  max-width: 76px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.discard-top-left {
+  top: 116px;
+  left: calc(50% - 250px);
+}
+
+.discard-top-right {
+  top: 116px;
+  right: calc(50% - 250px);
+}
+
+.discard-bottom-left {
+  top: 330px;
+  left: 245px;
+  z-index: 8;
+}
+
+.discard-bottom-right {
+  top: 330px;
+  right: 245px;
+  z-index: 8;
+}
+
+.discard-actions {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.discard-actions button {
+  padding: 5px 7px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.me-panel {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  min-height: 286px;
+  border: 3px solid #dfc653;
+  border-radius: 24px;
+  padding: 14px 18px;
+  background: rgba(5, 28, 17, 0.78);
+  z-index: 5;
+}
+
+.me-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.me-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.rack {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.10), transparent 22%, rgba(0,0,0,0.22)),
+    repeating-linear-gradient(90deg, #86471f 0 38px, #783d1b 38px 76px, #925126 76px 114px);
+  border: 4px solid #a45f2e;
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow: inset 0 10px 18px rgba(255,255,255,0.08), inset 0 -18px 24px rgba(0,0,0,0.24);
+}
+
+.rack-row {
+  display: grid;
+  grid-template-columns: repeat(21, minmax(0, 1fr));
+  gap: 0;
+  min-height: 74px;
+}
+
+.rack-slot {
+  height: 72px;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  border: 1px dashed rgba(255,255,255,0.05);
+}
+
+.rack-slot.empty span {
+  opacity: 0.16;
+}
+
+.rack-slot.selected {
+  background: rgba(250,204,21,0.10);
+}
+
+.tile,
+.mini-tile {
+  background: #f3e7c4;
+  border: 3px solid #d6c08d;
+  color: #111;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  font-weight: 1000;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.35), inset 0 2px 0 rgba(255,255,255,0.55);
+}
+
+.tile {
+  width: 42px;
+  height: 68px;
+  cursor: grab;
+}
+
+.tile.selected {
+  transform: translateY(-7px);
+  box-shadow: 0 0 0 3px #facc15, 0 9px 14px rgba(0,0,0,0.35);
+}
+
+.tile-number {
+  font-size: 27px;
+  line-height: 1;
+}
+
+.tile b {
+  position: absolute;
+  right: 4px;
+  top: 2px;
+}
+
+.tile-dot,
+.mini-tile i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: currentColor;
+  position: absolute;
+  bottom: 8px;
+}
+
+.tile.red,
+.mini-tile.red { color: #d32f2f; }
+.tile.blue,
+.mini-tile.blue { color: #1d73d4; }
+.tile.black,
+.mini-tile.black { color: #111; }
+.tile.yellow,
+.mini-tile.yellow { color: #c99500; }
+.tile.fake-joker,
+.mini-tile.fake-joker { color: #facc15; }
+
+.mini-tile {
+  width: 42px;
+  height: 58px;
+}
+
+.mini-tile.empty {
+  background: rgba(255,255,255,0.04);
+  border: 1px dashed rgba(255,255,255,0.18);
+  color: #7f9789;
+  font-size: 11px;
+}
+
+.chat-drawer {
+  position: fixed;
+  right: 0;
+  top: 112px;
+  bottom: 72px;
+  width: min(390px, calc(100vw - 58px));
+  background: rgba(18,31,25,0.98);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-right: 0;
+  border-radius: 22px 0 0 22px;
+  box-shadow: -20px 0 60px rgba(0,0,0,0.45);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  transition: transform 180ms ease;
+}
+
+.chat-drawer.closed {
+  transform: translateX(calc(100% - 18px));
+}
+
+.chat-drawer.open {
+  transform: translateX(0);
+}
+
+.chat-handle {
+  position: absolute;
+  left: -42px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 82px;
+  border-radius: 16px 0 0 16px;
+  background: rgba(18,31,25,0.98);
+  color: #facc15;
+  font-size: 34px;
+  padding: 0;
+}
+
+.chat-drawer header {
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.chat-list {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+.chat-row {
+  display: grid;
+  grid-template-columns: 34px 78px minmax(0, 1fr) 42px;
+  gap: 7px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.chat-row strong {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-row p {
+  margin: 0;
+  text-align: left;
+  color: rgba(226,239,231,0.9);
+  word-break: break-word;
+}
+
+.chat-row small {
+  color: rgba(185,199,191,0.55);
+  font-size: 10px;
+  justify-self: end;
+}
+
+.chat-input {
+  padding: 10px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input input {
+  flex: 1;
+}
+
+.side-panel,
+.analysis-panel {
+  max-width: 1280px;
+  margin: 0 auto 16px;
+}
+
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-list,
+.analysis-groups {
+  display: grid;
+  gap: 8px;
+}
+
+.history-item,
+.analysis-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.analysis-group.valid {
+  border-left: 4px solid #2f9b63;
+}
+
+.analysis-group.invalid {
+  border-left: 4px solid #c44;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.62);
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal,
+.settings-window {
+  background: #14241c;
+  border: 1px solid #335847;
+  border-radius: 24px;
+  box-shadow: 0 24px 100px rgba(0,0,0,0.5);
+}
+
+.modal {
+  padding: 24px;
+  width: min(460px, 100%);
+}
+
+.settings-window {
+  width: min(920px, calc(100vw - 36px));
+  height: min(680px, calc(100vh - 36px));
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  overflow: hidden;
+}
+
+.settings-window nav {
+  padding: 18px 12px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.settings-window nav h2 {
+  margin: 0 8px 8px;
+}
+
+.settings-window nav button {
+  text-align: left;
+  background: transparent;
+}
+
+.settings-window nav button.active {
+  background: #2f9b63;
+}
+
+.settings-window main {
+  padding: 22px;
+  overflow: auto;
+}
+
+.settings-pane {
+  display: grid;
+  gap: 12px;
+  max-width: 620px;
+}
+
+.settings-pane label {
+  display: grid;
+  gap: 6px;
+  color: #c8d6ce;
+  font-weight: 800;
+}
+
+.check-row {
+  display: flex !important;
+  grid-template-columns: none !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px !important;
+}
+
+.check-row input {
+  min-height: auto;
+}
+
+.profile-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 18px;
+  padding: 12px;
+}
+
+.match-history-list {
+  display: grid;
+  gap: 8px;
+}
+
+.match-history-item {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.05);
+  border-left: 4px solid #8b9690;
+}
+
+.match-history-summary {
+  display: grid;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+}
+
+.match-history-item.won {
+  border-left-color: #2f9b63;
+}
+
+.match-history-item.lost {
+  border-left-color: #b91c1c;
+}
+
+.match-history-item span,
+.match-history-item small {
+  color: rgba(213,224,217,0.72);
+}
+
+.match-history-details {
+  display: grid;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.match-history-details > div {
+  display: grid;
+  gap: 6px;
+}
+
+.match-finish-rack {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(22px, 1fr));
+  gap: 3px;
+}
+
+.match-finish-slot {
+  min-height: 28px;
+  border-radius: 7px;
+  background: rgba(0,0,0,0.16);
+}
+
+.match-finish-slot .mini-tile {
+  width: 100%;
+  min-width: 0;
+}
+
+.settings-actions {
+  margin-top: 20px;
+}
+
+.toast {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  background: #13241b;
+  border: 1px solid #335847;
+  border-radius: 16px;
+  padding: 12px 16px;
+  z-index: 120;
+  animation: toast-life 5s forwards;
+}
+
+@keyframes toast-life {
+  0%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (max-width: 1080px) {
+  .app {
+    overflow-x: auto;
+  }
+
+  .topbar,
+  .page,
+  .game-page {
+    min-width: 1040px;
+  }
+}
+
+@media (max-height: 850px) {
+  .table {
+    height: 700px;
+  }
+
+  .opponent.top { top: 12px; }
+  .opponent.left,
+  .opponent.right { top: 158px; }
+
+  .center-zone { top: 146px; }
+
+  .discard-top-left,
+  .discard-top-right { top: 86px; }
+
+  .discard-bottom-left,
+  .discard-bottom-right {
+    top: 292px;
+    z-index: 8;
+  }
+
+  .me-panel {
+    min-height: 260px;
+  }
+
+  .rack-row {
+    min-height: 66px;
+  }
+
+  .rack-slot {
+    height: 64px;
+  }
+
+  .tile {
+    width: 38px;
+    height: 62px;
+  }
+
+  .tile-number {
+    font-size: 24px;
+  }
+}
+
+
+/* PATCH_ID: CLEAN_UI_TUNE_V2 */
+
+/* Oyun genel olarak ortada dursun, sola kaymasın */
+.game-page,
+.page {
+  width: min(100%, 1220px);
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.table {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Istaka hariç masa elementlerini küçült */
+.opponent {
+  transform: scale(0.88);
+  transform-origin: center;
+  padding: 10px;
+  min-height: 82px;
+}
+
+.opponent.top {
+  transform: translateX(-50%) scale(0.88);
+}
+
+.opponent strong,
+.me-header strong {
+  font-size: 17px;
+}
+
+.opponent small,
+.me-header span {
+  font-size: 13px;
+}
+
+.center-zone {
+  transform: translateX(-50%) scale(0.88);
+  transform-origin: top center;
+}
+
+.indicator-card,
+.pile-card {
+  min-width: 96px;
+  min-height: 130px;
+  padding: 10px;
+}
+
+.indicator-card h3 {
+  font-size: 17px;
+}
+
+.discard-zone {
+  transform: scale(0.88);
+  transform-origin: center;
+  width: 84px;
+  min-height: 108px;
+  font-size: 10px;
+}
+
+.discard-actions button {
+  font-size: 10px;
+  padding: 4px 6px;
+}
+
+.me-header,
+.actions {
+  transform: scale(0.94);
+  transform-origin: left center;
+}
+
+/* Ama ıstaka ve taşlar büyük/okunur kalsın */
+.rack {
+  transform: none !important;
+}
+
+.rack-row {
+  min-height: 78px;
+}
+
+.rack-slot {
+  height: 76px;
+}
+
+.tile {
+  width: 44px;
+  height: 70px;
+  border-radius: 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* Gerçek okey taş görünümü: sayı biraz yukarı, renk yuvarlağı altta */
+.tile-number {
+  font-size: 28px;
+  line-height: 1;
+  margin-top: 7px;
+  transform: translateY(-1px);
+}
+
+.tile-dot {
+  width: 12px;
+  height: 12px;
+  bottom: 9px;
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,0.45),
+    0 1px 2px rgba(0,0,0,0.35);
+}
+
+/* Okey yıldızı sağ üstte kalsın */
+.tile b {
+  right: 5px;
+  top: 3px;
+  font-size: 18px;
+  color: #111;
+}
+
+/* Sahte okey: beyaz taş üstünde sarı yıldız */
+.tile.fake-joker {
+  background: #f8efd3;
+  color: #facc15;
+}
+
+.tile.fake-joker .tile-number {
+  font-size: 38px;
+  margin-top: 11px;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.25);
+}
+
+/* Mini taşlarda da aynı mantık */
+.mini-tile {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 7px;
+}
+
+.mini-tile i {
+  width: 9px;
+  height: 9px;
+  bottom: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.mini-tile.fake-joker span {
+  color: #facc15;
+}
+
+/* Profil pfp görünürlüğünü güçlendir */
+.profile-shell .player-avatar,
+.profile-preview .player-avatar {
+  background: #20362b;
+  border-color: #2f9b63;
+}
+
+.player-avatar img {
+  display: block;
+}
+
+/* Ayarlar sağ üst X */
+.settings-window {
+  position: relative;
+}
+
+.settings-close-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #f3f7f4;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.settings-close-x:hover {
+  background: rgba(210,70,70,0.72);
+}
+
+/* Settings content X ile çakışmasın */
+.settings-window main {
+  padding-top: 48px;
+}
+
+/* Alt kapat butonu kalabilir ama daha ikincil dursun */
+.settings-actions button {
+  background: #22362d;
+}
+
+/* Kısa ekranlarda küçültme oranları */
+@media (max-height: 850px) {
+  .opponent {
+    transform: scale(0.84);
+  }
+
+  .opponent.top {
+    transform: translateX(-50%) scale(0.84);
+  }
+
+  .center-zone {
+    transform: translateX(-50%) scale(0.84);
+  }
+
+  .discard-zone {
+    transform: scale(0.84);
+  }
+
+  .rack-row {
+    min-height: 72px;
+  }
+
+  .rack-slot {
+    height: 70px;
+  }
+
+  .tile {
+    width: 42px;
+    height: 68px;
+  }
+}
+
+
+/* PATCH_ID: PROFILE_RACK_POINTER_DRAG_FIX */
+
+/* Profil menüsü: gerçek kullanıcı/pfp daha net */
+.profile-shell {
+  min-width: 330px;
+}
+
+.profile-main {
+  min-width: 0;
+}
+
+.profile-text strong {
+  max-width: 185px;
+}
+
+.profile-text small {
+  max-width: 185px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-shell .player-avatar.large {
+  width: 56px;
+  height: 56px;
+  border-color: #2f9b63;
+}
+
+/* Istaka boş slot outline'ları geri ve okunur */
+.rack {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.10), transparent 22%, rgba(0,0,0,0.25)),
+    repeating-linear-gradient(90deg, #8a4a22 0 38px, #7a3f1d 38px 76px, #955328 76px 114px);
+}
+
+.rack-row {
+  gap: 0 !important;
+}
+
+.rack-slot {
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.075);
+}
+
+.rack-slot.filled {
+  border-color: rgba(255, 255, 255, 0.05);
+  background: transparent;
+}
+
+.rack-slot.empty span {
+  opacity: 0.34;
+  color: rgba(255,255,255,0.42);
+  font-weight: 900;
+}
+
+.rack-slot.selected {
+  background: rgba(250, 204, 21, 0.16);
+  outline: 2px solid rgba(250, 204, 21, 0.65);
+  outline-offset: -2px;
+}
+
+/* Yeni pointer drag sistemi */
+.tile {
+  touch-action: none;
+  user-select: none;
+}
+
+.pointer-drag-ghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.06);
+  filter: drop-shadow(0 14px 20px rgba(0,0,0,0.45));
+}
+
+.pointer-drag-ghost .tile {
+  opacity: 0.96;
+  cursor: grabbing;
+}
+
+.discard-zone[data-discard-drop="me"] {
+  outline: 1px solid rgba(250, 204, 21, 0.28);
+}
+
+.discard-zone[data-discard-drop="me"]:hover {
+  outline-color: rgba(250, 204, 21, 0.72);
+}
+
+/* Profil ayarlar preview pfp */
+.profile-preview .player-avatar.huge {
+  border-color: #2f9b63;
+  background: #20362b;
+}
+
+
+/* PATCH_ID: CENTER_TABLE_MINITILE_RACK_LOWER */
+
+/* Oyun ekranını kesin ortala */
+.app {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.game-page {
+  width: 100%;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.table {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+/* Topbar da oyunla aynı merkez hissinde dursun */
+.topbar {
+  width: min(100%, 1220px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Mini taşlar: gösterge ve atılan taşlarda yamulmasın */
+.mini-tile {
+  width: 44px !important;
+  height: 62px !important;
+  min-width: 44px !important;
+  min-height: 62px !important;
+  max-width: 44px !important;
+  max-height: 62px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  position: relative !important;
+  flex: 0 0 auto !important;
+  transform: none !important;
+  writing-mode: horizontal-tb !important;
+}
+
+.mini-tile span {
+  display: block !important;
+  margin-top: 7px !important;
+  font-size: 24px !important;
+  line-height: 1 !important;
+  transform: none !important;
+  writing-mode: horizontal-tb !important;
+}
+
+.mini-tile i {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 8px !important;
+  transform: translateX(-50%) !important;
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  background: currentColor !important;
+}
+
+.mini-tile.empty {
+  font-size: 11px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+.mini-tile.empty span,
+.mini-tile.empty i {
+  display: none !important;
+}
+
+/* Gösterge ve orta kartlar mini taşı sıkıştırmasın */
+.indicator-card,
+.pile-card {
+  overflow: visible;
+}
+
+.indicator-card .mini-tile,
+.discard-zone .mini-tile {
+  margin: 2px auto;
+}
+
+/* Discard zone içindeki elementler üst üste binmesin */
+.discard-zone {
+  align-content: start;
+  justify-items: center;
+  gap: 6px;
+  overflow: visible;
+}
+
+.discard-zone strong {
+  line-height: 1.1;
+}
+
+/* Oyuncu ıstakası/kontrol paneli biraz daha aşağı */
+.me-panel {
+  bottom: 10px !important;
+}
+
+/* Alt panel aşağı indiği için masa içinde biraz daha nefes */
+.table {
+  height: 790px;
+}
+
+/* Iıstaka aşağı inerken rakip/orta alan sabit kalsın */
+.center-zone {
+  top: 160px;
+}
+
+.discard-bottom-left,
+.discard-bottom-right {
+  top: 322px;
+  z-index: 8;
+}
+
+/* Kısa ekranlarda aşırı aşağı kaçmasın */
+@media (max-height: 850px) {
+  .table {
+    height: 730px;
+  }
+
+  .me-panel {
+    bottom: 8px !important;
+  }
+
+  .center-zone {
+    top: 142px;
+  }
+
+  .discard-bottom-left,
+  .discard-bottom-right {
+    top: 282px;
+    z-index: 8;
+  }
+}
+
+/* Dar ekranlarda merkezleme bozulmasın */
+@media (max-width: 1080px) {
+  .game-page,
+  .topbar {
+    min-width: 1040px;
+  }
+
+  .table {
+    width: 1040px;
+    min-width: 1040px;
+  }
+}
+
+
+/* PATCH_ID: CENTERING_AND_ARRANGE_FIX */
+
+/* Tüm oyun UI'sini gerçek merkez hizasına çek */
+.app {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  min-width: 0 !important;
+  padding-left: 18px !important;
+  padding-right: 18px !important;
+  overflow-x: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+.topbar,
+.page,
+.game-page {
+  width: min(1220px, calc(100vw - 36px)) !important;
+  max-width: 1220px !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  align-self: center !important;
+}
+
+.game-page {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+.table {
+  width: min(1220px, calc(100vw - 36px)) !important;
+  min-width: 0 !important;
+  max-width: 1220px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  align-self: center !important;
+}
+
+/* 1080 altı ekranlarda yatay scroll korunur; desktop'ta sola yapışma engellenir */
+@media (max-width: 1080px) {
+  .app {
+    align-items: flex-start !important;
+  }
+
+  .topbar,
+  .page,
+  .game-page,
+  .table {
+    width: 1040px !important;
+    min-width: 1040px !important;
+    max-width: 1040px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+@media (min-width: 1081px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .app {
+    overflow-x: visible !important;
+  }
+}
+
+
+/* PATCH_ID: MINITILE_VERTICAL_LAYOUT_FIX */
+
+/* Mini taşlar artık .tile class'ı taşımıyor; gösterge/atılan taşlar düzgün görünür */
+.mini-tile {
+  box-sizing: border-box !important;
+  width: 46px !important;
+  height: 64px !important;
+  min-width: 46px !important;
+  min-height: 64px !important;
+  max-width: 46px !important;
+  max-height: 64px !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  border-radius: 8px !important;
+  background: #f3e7c4 !important;
+  border: 3px solid #d6c08d !important;
+  color: #111;
+  display: grid !important;
+  place-items: start center !important;
+  position: relative !important;
+  transform: none !important;
+  writing-mode: horizontal-tb !important;
+  line-height: 1 !important;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.35), inset 0 2px 0 rgba(255,255,255,0.55) !important;
+}
+
+.mini-tile span {
+  display: block !important;
+  margin-top: 8px !important;
+  font-size: 25px !important;
+  font-weight: 1000 !important;
+  line-height: 1 !important;
+  transform: none !important;
+  writing-mode: horizontal-tb !important;
+}
+
+.mini-tile i {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 8px !important;
+  transform: translateX(-50%) !important;
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  background: currentColor !important;
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,0.45),
+    0 1px 2px rgba(0,0,0,0.35) !important;
+}
+
+.mini-tile b {
+  position: absolute !important;
+  right: 4px !important;
+  top: 2px !important;
+  color: #111 !important;
+  font-size: 14px !important;
+}
+
+.mini-tile.red { color: #d32f2f !important; }
+.mini-tile.blue { color: #1d73d4 !important; }
+.mini-tile.black { color: #111 !important; }
+.mini-tile.yellow { color: #c99500 !important; }
+
+.mini-tile.fake-joker {
+  color: #facc15 !important;
+  background: #f8efd3 !important;
+}
+
+.mini-tile.fake-joker span {
+  font-size: 36px !important;
+  margin-top: 11px !important;
+}
+
+.mini-tile.empty {
+  width: 46px !important;
+  height: 64px !important;
+  min-width: 46px !important;
+  min-height: 64px !important;
+  display: grid !important;
+  place-items: center !important;
+  background: rgba(255,255,255,0.04) !important;
+  border: 1px dashed rgba(255,255,255,0.18) !important;
+  color: #7f9789 !important;
+  font-size: 11px !important;
+  text-align: center !important;
+}
+
+/* Gösterge ve atılan taş alanları mini taşı sıkıştırmasın */
+.indicator-card .mini-tile,
+.discard-zone .mini-tile {
+  flex: 0 0 auto !important;
+}
+
+/* Arka plandaki sağ dikey çizgi: kapalı chat panelinin sliver/border'ı görünmesin */
+.chat-drawer.closed {
+  transform: translateX(100%) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.chat-drawer.closed .chat-handle {
+  border-color: rgba(255,255,255,0.14) !important;
+  box-shadow: -10px 0 24px rgba(0,0,0,0.28) !important;
+}
+
+/* Sayfanın en arkasında kalan ince çizgi/overflow hissini azalt */
+body,
+#root,
+.app {
+  background-color: #07110d !important;
+}
+
+/* Oyun ekranını dikeyde uzat */
+.table {
+  height: 820px !important;
+  min-height: 820px !important;
+}
+
+.me-panel {
+  bottom: 28px !important;
+}
+
+/* Uzayan ekranda alt discard alanları biraz daha dengeli dursun */
+.discard-bottom-left,
+.discard-bottom-right {
+  top: 350px !important;
+  z-index: 8;
+}
+
+@media (max-height: 850px) {
+  .table {
+    height: 740px !important;
+    min-height: 740px !important;
+  }
+
+  .discard-bottom-left,
+  .discard-bottom-right {
+    top: 306px !important;
+    z-index: 8;
+  }
+}
+
+
+/* PATCH_ID: ADMIN_PHASE1_AND_RACK_STATS */
+
+/* Canlı mini istaka istatistikleri */
+.rack-mini-stats {
+  display: grid;
+  gap: 2px;
+  justify-items: end;
+  font-size: 11px;
+  color: rgba(213,224,217,0.75);
+}
+
+.rack-mini-stats strong {
+  font-size: 17px;
+  color: #f3f7f4;
+}
+
+.rack-mini-stats small {
+  line-height: 1.1;
+}
+
+/* Istakada taşlar azıcık bitişik hissi versin */
+.rack-row {
+  column-gap: 0 !important;
+}
+
+.rack-slot.filled + .rack-slot.filled {
+  margin-left: -2px !important;
+}
+
+/* İkonlu çıkış tuşu */
+.exit-button {
+  width: 48px;
+  height: 44px;
+  padding: 0 !important;
+  display: inline-grid;
+  place-items: center;
+  font-size: 22px;
+  background: #22362d !important;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Admin butonu */
+.admin-chip {
+  margin-left: auto;
+  background: #2f6047;
+  border: 1px solid #4b8d68;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 18px;
+}
+
+.admin-chip + .status-chip {
+  margin-left: 0;
+}
+
+/* Mod kapalı açıklaması select içinde görünür, ayrıca disabled seçeneği gri */
+select option:disabled {
+  color: #8b9690;
+}
+
+/* Admin sayfası */
+.admin-page {
+  width: min(1280px, calc(100vw - 36px));
+  margin: 0 auto;
+  padding: 18px 0 40px;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.admin-header h1 {
+  margin: 0;
+}
+
+.admin-header div {
+  display: flex;
+  gap: 10px;
+}
+
+.admin-message {
+  background: #17281f;
+  border: 1px solid #335847;
+  border-radius: 14px;
+  padding: 10px 12px;
+  color: #facc15;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.admin-grid .wide {
+  grid-column: 1 / -1;
+}
+
+.admin-mode-row,
+.admin-user-row,
+.admin-room-row {
+  display: grid;
+  gap: 8px;
+  align-items: center;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.075);
+  border-radius: 16px;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+.admin-mode-row {
+  grid-template-columns: 130px 92px 82px 1fr;
+}
+
+.admin-user-row {
+  grid-template-columns: 34px 180px 130px 70px 80px 80px 80px;
+}
+
+.admin-user-row.banned {
+  border-color: rgba(210,70,70,0.65);
+  background: rgba(210,70,70,0.08);
+}
+
+.admin-room-row {
+  grid-template-columns: 90px 120px 100px 1fr 86px;
+}
+
+.admin-ip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.admin-ip-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 999px;
+  padding: 6px 6px 6px 10px;
+}
+
+.admin-ip-chip button {
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.admin-user-list,
+.admin-room-list {
+  display: grid;
+  gap: 8px;
+}
+
+.forbidden {
+  max-width: 520px;
+  margin: 80px auto;
+  text-align: center;
+}
+
+/* Removed buttons sonrası actions daha düzgün sıkışsın */
+.actions {
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-mode-row,
+  .admin-user-row,
+  .admin-room-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* PATCH_ID: EXIT_POPUP_AND_LAUNCHER_COMMAND */
+
+.exit-confirm-modal {
+  width: min(420px, calc(100vw - 32px));
+  text-align: center;
+}
+
+.exit-confirm-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 10px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  font-size: 36px;
+}
+
+.exit-confirm-modal h2 {
+  margin: 0 0 8px;
+}
+
+.exit-confirm-modal p {
+  margin: 0 0 16px;
+  color: #a8b8ae;
+}
+
+.exit-confirm-modal .form-row {
+  justify-content: center;
+}
+
+.danger-button {
+  background: #b91c1c !important;
+}
+
+.mini-action {
+  align-self: center;
+  padding: 4px 7px;
+  font-size: 11px;
+}
+
+
+/* PATCH_ID: ADMIN_ROUTE_RENDER_FIX */
+.admin-page {
+  width: min(1280px, calc(100vw - 36px));
+  margin: 0 auto;
+  padding: 18px 0 48px;
+}
+
+.admin-page .panel {
+  margin-bottom: 16px;
+}
+
+.admin-header {
+  background: #13241b;
+  border: 1px solid #294a39;
+  border-radius: 22px;
+  padding: 16px;
+}
+
+.admin-header h1 {
+  margin: 0;
+}
+
+
+/* PATCH_ID: RULES_ADMIN_LOBBY_101_FIX */
+
+.admin-mode-row {
+  grid-template-columns: 130px 240px 1fr !important;
+}
+
+.admin-mode-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-mode-status label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+/* 101 açma / çift açma butonları aksiyon satırına sığsın */
+.actions button {
+  white-space: nowrap;
+}
+
+/* Ortalama sayısı daha sade görünür */
+.rack-mini-stats small {
+  font-variant-numeric: tabular-nums;
+}
